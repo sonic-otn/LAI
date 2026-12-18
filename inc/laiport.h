@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIPORT LAI - Port specific API definitions
  *
@@ -401,4 +405,8 @@ typedef struct _lai_port_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAIPORT_H_ */

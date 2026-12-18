@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAITRANSCEIVER LAI - Transceiver specific API definitions
  *
@@ -129,6 +133,7 @@ typedef enum _lai_transceiver_ethernet_pmd_t
     LAI_TRANSCEIVER_ETHERNET_PMD_ETH_100GBASE_CR4,
     LAI_TRANSCEIVER_ETHERNET_PMD_ETH_100GBASE_FR,
     LAI_TRANSCEIVER_ETHERNET_PMD_ETH_100GBASE_4WDM10,
+    LAI_TRANSCEIVER_ETHERNET_PMD_ETH_100GBASE_DR,
     LAI_TRANSCEIVER_ETHERNET_PMD_ETH_400GBASE_ZR,
     LAI_TRANSCEIVER_ETHERNET_PMD_ETH_400GBASE_LR4,
     LAI_TRANSCEIVER_ETHERNET_PMD_ETH_400GBASE_FR4,
@@ -167,8 +172,11 @@ typedef enum _lai_transceiver_upgrade_state_t
 {
     LAI_TRANSCEIVER_UPGRADE_STATE_IDLE,
     LAI_TRANSCEIVER_UPGRADE_STATE_DOWNLOADING,
+    LAI_TRANSCEIVER_UPGRADE_STATE_DOWNLOAD_FINISH,
     LAI_TRANSCEIVER_UPGRADE_STATE_SWITCHING,
-    LAI_TRANSCEIVER_UPGRADE_STATE_BACKUPING,
+    LAI_TRANSCEIVER_UPGRADE_STATE_SWITCH_FINISH,
+    LAI_TRANSCEIVER_UPGRADE_STATE_COPYING,
+    LAI_TRANSCEIVER_UPGRADE_STATE_COPY_FINISH,
 } lai_transceiver_upgrade_state_t;
 
 typedef enum _lai_transceiver_power_class_t
@@ -176,7 +184,11 @@ typedef enum _lai_transceiver_power_class_t
     LAI_TRANSCEIVER_POWER_CLASS_BELOW_9W,
     LAI_TRANSCEIVER_POWER_CLASS_BELOW_12W,
     LAI_TRANSCEIVER_POWER_CLASS_BELOW_15W,
-    LAI_TRANSCEIVER_POWER_CLASS_ABOVE_15W,
+    LAI_TRANSCEIVER_POWER_CLASS_BELOW_20W,
+    LAI_TRANSCEIVER_POWER_CLASS_BELOW_25W,
+    LAI_TRANSCEIVER_POWER_CLASS_BELOW_28W,
+    LAI_TRANSCEIVER_POWER_CLASS_BELOW_32W,
+    LAI_TRANSCEIVER_POWER_CLASS_ABOVE_32W,
 } lai_transceiver_power_class_t;
 
 typedef enum _lai_transceiver_extend_module_code_t
@@ -457,6 +469,15 @@ typedef enum _lai_transceiver_attr_t
     LAI_TRANSCEIVER_ATTR_BACKUP_FLASH_PARTITION,
 
     /**
+     * @brief Force upgrade when hitless is not supported
+     *
+     * @type bool
+     * @flags SET_ONLY
+     * @isrecoverable false
+     */
+    LAI_TRANSCEIVER_ATTR_UPGRADE_FORCE,
+
+    /**
      * @brief Upgrade state.
      *
      * @type lai_transceiver_upgrade_state_t
@@ -505,12 +526,12 @@ typedef enum _lai_transceiver_attr_t
     LAI_TRANSCEIVER_ATTR_POWER_CLASS,
 
     /**
-     * @brief New work bit rate
+     * @brief Net work bit rate
      *
      * @type lai_double_t
      * @flags READ_ONLY
      */
-    LAI_TRANSCEIVER_ATTR_NEWWORK_BIT_RATE,
+    LAI_TRANSCEIVER_ATTR_NETWORK_BIT_RATE,
 
     /**
      * @brief Host bit rate
@@ -689,36 +710,36 @@ typedef enum _lai_transceiver_attr_t
     LAI_TRANSCEIVER_ATTR_OA_PUMP_CURRENT_LOW_WARN_THRESHOLD,
 
     /**
-     * @brief Tx BAIS high alarm threshold
+     * @brief Tx BIAS high alarm threshold
      *
      * @type lai_double_t
      * @flags READ_ONLY
      */
-    LAI_TRANSCEIVER_ATTR_TX_BAIS_HIGH_ALARM_THRESHOLD,
+    LAI_TRANSCEIVER_ATTR_TX_BIAS_HIGH_ALARM_THRESHOLD,
 
     /**
-     * @brief Tx BAIS high warn threshold
+     * @brief Tx BIAS high warn threshold
      *
      * @type lai_double_t
      * @flags READ_ONLY
      */
-    LAI_TRANSCEIVER_ATTR_TX_BAIS_HIGH_WARN_THRESHOLD,
+    LAI_TRANSCEIVER_ATTR_TX_BIAS_HIGH_WARN_THRESHOLD,
 
     /**
-     * @brief Tx BAIS low alarm threshold
+     * @brief Tx BIAS low alarm threshold
      *
      * @type lai_double_t
      * @flags READ_ONLY
      */
-    LAI_TRANSCEIVER_ATTR_TX_BAIS_LOW_ALARM_THRESHOLD,
+    LAI_TRANSCEIVER_ATTR_TX_BIAS_LOW_ALARM_THRESHOLD,
 
     /**
-     * @brief Tx BAIS low warn threshold
+     * @brief Tx BIAS low warn threshold
      *
      * @type lai_double_t
      * @flags READ_ONLY
      */
-    LAI_TRANSCEIVER_ATTR_TX_BAIS_LOW_WARN_THRESHOLD,
+    LAI_TRANSCEIVER_ATTR_TX_BIAS_LOW_WARN_THRESHOLD,
 
     /**
      * @brief Extend module code
@@ -955,7 +976,7 @@ typedef enum _lai_transceiver_stat_t
      * @brief Bit error rate before forward error correction
      *
      * @type lai_double_t
-     * @precision precision18
+     * @precision precision15
      * @iscounter false
      */
     LAI_TRANSCEIVER_STAT_PRE_FEC_BER,
@@ -964,7 +985,7 @@ typedef enum _lai_transceiver_stat_t
      * @brief Bit error rate after forward error correction
      *
      * @type lai_double_t
-     * @precision precision18
+     * @precision precision15
      * @iscounter false
      */
     LAI_TRANSCEIVER_STAT_POST_FEC_BER,
@@ -1193,4 +1214,8 @@ typedef struct _lai_transceiver_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAITRANSCEIVER_H_ */

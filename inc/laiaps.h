@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** @brief APS type */
 typedef enum _lai_aps_type_t
 {
@@ -82,9 +86,9 @@ typedef struct _lai_olp_switch_info_t
     lai_olp_switch_reason_t reason;
     lai_olp_switch_operate_t operate;
     lai_uint64_t time_stamp;
-    lai_olp_switch_power_info_t before[40];
+    lai_olp_switch_power_info_t before[250];
     lai_olp_switch_power_info_t switching;
-    lai_olp_switch_power_info_t after[40];
+    lai_olp_switch_power_info_t after[250];
 } lai_olp_switch_info_t;
 
 typedef struct _lai_olp_switch_t
@@ -138,6 +142,14 @@ typedef enum _lai_aps_attr_t
      * @flags READ_ONLY
      */
     LAI_APS_ATTR_EMPTY,
+
+    /**
+     * @brief Enabled
+     *
+     * @type bool
+     * @flags CREATE_AND_SET
+     */
+    LAI_APS_ATTR_ENABLED,
 
     /**
      * @brief Removable
@@ -508,4 +520,7 @@ typedef struct _lai_aps_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
 #endif /** __LAIAPS_H_ */

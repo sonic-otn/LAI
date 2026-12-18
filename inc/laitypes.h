@@ -31,6 +31,10 @@
 #include <stdbool.h>
 #include <sys/types.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef int32_t  lai_status_t;
 typedef uint32_t lai_linecard_profile_id_t;
 typedef uint32_t lai_attr_id_t;
@@ -72,6 +76,9 @@ typedef struct _lai_spectrum_power_t
  * LAI NULL object ID
  */
 #define LAI_NULL_OBJECT_ID 0L
+
+#define LAI_INVALID_ATTRIBUTE_ID ((lai_attr_id_t)-1)
+#define LAI_INVALID_STAT_ID ((lai_stat_id_t)-1)
 
 /**
  * @brief Defines a list of LAI object ids used as LAI attribute value.
@@ -137,7 +144,10 @@ typedef enum _lai_object_type_t
     LAI_OBJECT_TYPE_MEDIACHANNEL             =  18,
     LAI_OBJECT_TYPE_OCM                      =  19,
     LAI_OBJECT_TYPE_OTDR                     =  20,
-    LAI_OBJECT_TYPE_MAX                      =  21,
+    LAI_OBJECT_TYPE_OCS_PORT                 =  21,
+    LAI_OBJECT_TYPE_OCS_CROSS_CONNECT        =  22,
+    LAI_OBJECT_TYPE_OCS_CROSS_CONNECT_FACTORY_DATA =  23,
+    LAI_OBJECT_TYPE_MAX                      =  24,
 } lai_object_type_t;
 
 typedef struct _lai_u8_list_t
@@ -280,6 +290,13 @@ typedef struct _lai_attribute_t
     lai_attribute_value_t value;
 } lai_attribute_t;
 
+/**
+ * @brief Data Type
+ *
+ * To use enum values as stat value is lai_int32_t s32
+ *
+ * @extraparam const lai_stat_metadata_t *meta
+ */
 typedef union _lai_stat_value_t
 {
     /** @validonly meta->statvaluetype == LAI_STAT_VALUE_TYPE_INT32 */
@@ -297,6 +314,12 @@ typedef union _lai_stat_value_t
     /** @validonly meta->statvaluetype == LAI_STAT_VALUE_TYPE_DOUBLE */
     lai_double_t d64;
 } lai_stat_value_t;
+
+typedef struct _lai_stat_t
+{
+    lai_stat_id_t id;
+    lai_stat_value_t value;
+} lai_stat_t;
 
 typedef enum _lai_bulk_op_error_mode_t
 {
@@ -427,7 +450,7 @@ typedef enum _lai_otdr_event_type_t
     LAI_OTDR_EVENT_TYPE_REFLECTION,
     LAI_OTDR_EVENT_TYPE_NON_REFLECTION,
     LAI_OTDR_EVENT_TYPE_FIBER_SECTION,
-    LAI_OTDR_EVENT_TYPE_UNKOWN,
+    LAI_OTDR_EVENT_TYPE_UNKNOWN,
 } lai_otdr_event_type_t;
 
 typedef struct _lai_otdr_event_t
@@ -514,6 +537,7 @@ typedef enum _lai_alarm_type_t
     LAI_ALARM_TYPE_BOARD_BOOT_FAILED,
     LAI_ALARM_TYPE_BOARD_CLEAN_UP_FOLDER,
     LAI_ALARM_TYPE_BOARD_RESET_CONSOLE,
+    LAI_ALARM_TYPE_BOARD_UNDER_VOLTAGE,
     LAI_ALARM_TYPE_HARD_BAD,
     LAI_ALARM_TYPE_FPGA_MAX_TEMPERATURE_HIGH_ALARM,
     LAI_ALARM_TYPE_FPGA_MAX_TEMPERATURE_HIGH_WARN,
@@ -678,6 +702,8 @@ typedef enum _lai_alarm_type_t
     LAI_ALARM_TYPE_OLP_SWITCH_TO_SECONDARY,
     LAI_ALARM_TYPE_OLP_FORCE_TO_PRIMARY,
     LAI_ALARM_TYPE_OLP_FORCE_TO_SECONDARY,
+    LAI_ALARM_TYPE_OLP_PILOT_INVALID,
+    LAI_ALARM_TYPE_OLP_CFG_MISMATCH,
     LAI_ALARM_TYPE_EDFA_SATURATED,
     LAI_ALARM_TYPE_EDFA_GAIN_LOW,
     LAI_ALARM_TYPE_OTDR_LOS_CHANGE,
@@ -685,13 +711,11 @@ typedef enum _lai_alarm_type_t
     LAI_ALARM_TYPE_OTDR_REPORT_IN,
     LAI_ALARM_TYPE_OTDR_LENGTH_BENEATH,
     LAI_ALARM_TYPE_OTDR_LOSS_EXCEED,
-    LAI_ALARM_TYPE_WSS_TRIB_INPUT_LOS,
-    LAI_ALARM_TYPE_WSS_TRIB_OUTPUT_LOS,
-    LAI_ALARM_TYPE_WSS_TRIB_INPUT_LOW,
-    LAI_ALARM_TYPE_WSS_TRIB_INPUT_HIGH,
     LAI_ALARM_TYPE_WSS_PORT_MISMATCH,
     LAI_ALARM_TYPE_MEDIACHANNEL_TARGETPOWER_OUTOFREACH,
     LAI_ALARM_TYPE_MEDIACHANNEL_INPUT_LOS,
+    LAI_ALARM_TYPE_MEDIACHANNEL_MISSING,
+    LAI_ALARM_TYPE_MEDIACHANNEL_MISMATCH,
     LAI_ALARM_TYPE_ASE_TARGET_PSD_NOT_REACHABLE,
     LAI_ALARM_TYPE_CRD_REBOOT,
     LAI_ALARM_TYPE_TRANS_FAIL,
@@ -710,10 +734,10 @@ typedef enum _lai_alarm_type_t
     LAI_ALARM_TYPE_PLUGGABLE_VCC_TOO_LOW,
     LAI_ALARM_TYPE_PUMP_TEMP_ABNORMAL,
     LAI_ALARM_TYPE_APR_TRIGGER,
-    LAI_ALARM_TYPE_APR_INSTATIN_TRIGGER,
+    LAI_ALARM_TYPE_APR_INSTATION_TRIGGER,
     LAI_ALARM_TYPE_TARGET_POWER_NOT_REACHABLE,
     LAI_ALARM_TYPE_MC_ASE_LOAD,
-    LAI_ALARM_TYPE_OTDR_TSET_FAILED,
+    LAI_ALARM_TYPE_OTDR_TEST_FAILED,
     LAI_ALARM_TYPE_OTDR_REPORT_IN_BASELINE,
     LAI_ALARM_TYPE_OTDR_SPAN_DISTANCE_CHANGE,
     LAI_ALARM_TYPE_OTDR_SPAN_DISTANCE_CHANGE_BASELINE,
@@ -721,7 +745,34 @@ typedef enum _lai_alarm_type_t
     LAI_ALARM_TYPE_OTDR_SPAN_LOSS_CHANGE_BASELINE,
     LAI_ALARM_TYPE_PLUG_IN,
     LAI_ALARM_TYPE_PLUG_OFF,
-
+    LAI_ALARM_TYPE_OSC_LINK_DOWN,
+    LAI_ALARM_TYPE_EDFA_PUMP_OVERCURRENT,
+    LAI_ALARM_TYPE_OCM_SCAN_FAILURE,
+    LAI_ALARM_TYPE_MEM_USAGE_HIGH,
+    LAI_ALARM_TYPE_DISK_FULL,
+    LAI_ALARM_TYPE_XCVR_FAIL,
+    LAI_ALARM_TYPE_XCVR_DEG,
+    LAI_ALARM_TYPE_XCVR_INIT,
+    LAI_ALARM_TYPE_XCVR_INIT_FAILED,
+    LAI_ALARM_TYPE_RX_LOA,
+    LAI_ALARM_TYPE_TX_LOA,
+    LAI_ALARM_TYPE_RX_PLM,
+    LAI_ALARM_TYPE_RX_CSF,
+    LAI_ALARM_TYPE_TX_CSF,
+    LAI_ALARM_TYPE_RX_MSIM,
+    LAI_ALARM_TYPE_TX_MSIM,
+    LAI_ALARM_TYPE_RX_MAINT_LOCK,
+    LAI_ALARM_TYPE_TX_MAINT_LOCK,
+    LAI_ALARM_TYPE_LINK_DOWN,
+    LAI_ALARM_TYPE_RX_LDI,
+    LAI_ALARM_TYPE_RX_RDI,
+    LAI_ALARM_TYPE_TX_LDI,
+    LAI_ALARM_TYPE_TX_RDI,
+    LAI_ALARM_TYPE_PRBS_ENABLE,
+    LAI_ALARM_TYPE_VERSION_MISMATCH,
+    LAI_ALARM_TYPE_UPGRADE_DOWNLOADING,
+    LAI_ALARM_TYPE_UPGRADE_COMMITTING,
+    LAI_ALARM_TYPE_UPGRADE_CONFIRMING,
     LAI_ALARM_TYPE_MAX,
 } lai_alarm_type_t;
 
@@ -784,6 +835,102 @@ typedef struct _lai_alarm_info_t
 } lai_alarm_info_t;
 
 /**
+ * @brief Bulk objects creation.
+ *
+ * @param[in] linecard_id LAI linecard object id
+ * @param[in] object_count Number of objects to create
+ * @param[in] attr_count List of attr_count. Caller passes the number
+ *    of attribute for each object to create.
+ * @param[in] attr_list List of attributes for every object.
+ * @param[in] mode Bulk operation error handling mode.
+ *
+ * @param[out] object_id List of object ids returned
+ * @param[out] object_statuses List of status for every object. Caller needs to allocate the buffer.
+ *
+ * @return #LAI_STATUS_SUCCESS on success when all objects are created or #LAI_STATUS_FAILURE when
+ * any of the objects fails to create. When there is failure, Caller is expected to go through the
+ * list of returned statuses to find out which fails and which succeeds.
+ */
+typedef lai_status_t (*lai_bulk_object_create_fn)(
+        _In_ lai_object_id_t linecard_id,
+        _In_ uint32_t object_count,
+        _In_ const uint32_t *attr_count,
+        _In_ const lai_attribute_t **attr_list,
+        _In_ lai_bulk_op_error_mode_t mode,
+        _Out_ lai_object_id_t *object_id,
+        _Out_ lai_status_t *object_statuses);
+
+/**
+ * @brief Bulk objects removal.
+ *
+ * @param[in] object_count Number of objects to create
+ * @param[in] object_id List of object ids
+ * @param[in] mode Bulk operation error handling mode.
+ * @param[out] object_statuses List of status for every object. Caller needs to allocate the buffer.
+ *
+ * @return #LAI_STATUS_SUCCESS on success when all objects are removed or #LAI_STATUS_FAILURE when
+ * any of the objects fails to remove. When there is failure, Caller is expected to go through the
+ * list of returned statuses to find out which fails and which succeeds.
+ */
+typedef lai_status_t (*lai_bulk_object_remove_fn)(
+        _In_ uint32_t object_count,
+        _In_ const lai_object_id_t *object_id,
+        _In_ lai_bulk_op_error_mode_t mode,
+        _Out_ lai_status_t *object_statuses);
+
+/**
+ * @brief Bulk objects set attributes.
+ *
+ * @param[in] object_count Number of objects to set on attribute
+ * @param[in] object_id List of object ids
+ * @param[in] attr_count List of attr_count. Caller passes the number
+ *    of attribute for each object to set.
+ * @param[in] attr_list List of attributes for every object.
+ * @param[in] mode Bulk operation error handling mode.
+ * @param[out] object_statuses List of status for every object. Caller needs to allocate the buffer.
+ *
+ * @return #LAI_STATUS_SUCCESS when set attributes on all objects succeeded or
+ * #LAI_STATUS_FAILURE when any of the objects fails to set attribute. When
+ * there is failure, Caller is expected to go through the list of returned
+ * statuses to find out which fails and which succeeds.
+ */
+typedef lai_status_t (*lai_bulk_object_set_attribute_fn)(
+        _In_ uint32_t object_count,
+        _In_ const lai_object_id_t *object_id,
+        _In_ const uint32_t *attr_count,
+        _In_ const lai_attribute_t **attr_list,
+        _In_ lai_bulk_op_error_mode_t mode,
+        _Out_ lai_status_t *object_statuses);
+
+/**
+ * @brief Bulk objects get attributes.
+ *
+ * @param[in] object_count Number of objects to get on attribute
+ * @param[in] object_id List of object ids
+ * @param[in] attr_count List of attr_count. Caller passes the number
+ *    of attribute for each object to get.
+ * @param[inout] attr_list List of attributes for every object.
+ * @param[in] mode Bulk operation error handling mode.
+ * @param[out] object_statuses List of status for every object. Caller needs to allocate the buffer.
+ *
+ * @return #LAI_STATUS_SUCCESS when get attributes on all objects succeeded or
+ * #LAI_STATUS_FAILURE when any of the objects fails to get attribute. When
+ * there is failure, Caller is expected to go through the list of returned
+ * statuses to find out which fails and which succeeds.
+ */
+typedef lai_status_t (*lai_bulk_object_get_attribute_fn)(
+        _In_ uint32_t object_count,
+        _In_ const lai_object_id_t *object_id,
+        _In_ const uint32_t *attr_count,
+        _Inout_ lai_attribute_t **attr_list,
+        _In_ lai_bulk_op_error_mode_t mode,
+        _Out_ lai_status_t *object_statuses);
+
+/**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAITYPES_H_ */

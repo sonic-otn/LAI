@@ -21,6 +21,10 @@
 #ifndef __LAIMETADATALOGGER_H_
 #define __LAIMETADATALOGGER_H_
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIMETADATALOGGER LAI - Metadata Logger Definitions
  *
@@ -95,4 +99,9 @@ extern volatile lai_log_level_t lai_metadata_log_level;
 /**
  * @}
  */
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAIMETADATALOGGER_H_ */

@@ -17,13 +17,14 @@
  *
  * @brief   This module implements LAI Metadata Utilities
  */
-
+#define _GNU_SOURCE
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 #include <lai.h>
 #include "laimetadatautils.h"
 #include "laimetadata.h"
+#include <ctype.h>
 
 bool lai_metadata_is_allowed_object_type(
         _In_ const lai_attr_metadata_t* metadata,
@@ -165,6 +166,45 @@ const lai_attr_metadata_t* lai_metadata_get_attr_metadata_by_attr_id_name(
     return NULL;
 }
 
+void lai_metadata_id_name_normalize(char *str)
+{
+    if (str == NULL || strlen(str) == 0) {
+      return;
+    }
+    int i = 0;
+    for (i = 0; str[i] != '\0'; i++) {
+        if (str[i] == '-') {
+            str[i] = '_';
+        }
+        else if (islower(str[i])) {
+            str[i] = (char)toupper(str[i]);
+        }
+    }
+}
+
+const lai_attr_metadata_t* lai_metadata_get_attr_metadata_by_object_and_name(
+        _In_ lai_object_type_t objecttype,
+        _In_ const char *id_name)
+{
+    if (id_name == NULL || strlen(id_name) == 0) {
+      return NULL;
+    }
+    if (lai_metadata_is_object_type_valid(objecttype))
+    {
+        const lai_object_type_info_t* oi = lai_metadata_all_object_type_infos[objecttype];
+        char name[64];
+        if (strstr(id_name, oi->objectattrprefix)) {
+          snprintf(name, sizeof(name), "%s", id_name);
+        } else {
+          snprintf(name, sizeof(name), "%s_%s", oi->objectattrprefix, id_name);
+        }
+        lai_metadata_id_name_normalize(name);
+        return lai_metadata_get_attr_metadata_by_attr_id_name(name);
+    }
+
+    return NULL;
+}
+
 const lai_stat_metadata_t* lai_metadata_get_stat_metadata_by_stat_id_name(
         _In_ const char *stat_id_name)
 {
@@ -201,6 +241,29 @@ const lai_stat_metadata_t* lai_metadata_get_stat_metadata_by_stat_id_name(
     }
 
     /* not found */
+
+    return NULL;
+}
+
+const lai_stat_metadata_t* lai_metadata_get_stat_metadata_by_object_and_name(
+        _In_ lai_object_type_t objecttype,
+        _In_ const char *id_name)
+{
+    if (id_name == NULL || strlen(id_name) == 0) {
+      return NULL;
+    }
+    if (lai_metadata_is_object_type_valid(objecttype))
+    {
+        const lai_object_type_info_t* oi = lai_metadata_all_object_type_infos[objecttype];
+        char name[64];
+        if (strstr(id_name, oi->objectstatprefix)) {
+          snprintf(name, sizeof(name), "%s", id_name);
+        } else {
+          snprintf(name, sizeof(name), "%s_%s", oi->objectstatprefix, id_name);
+        }
+        lai_metadata_id_name_normalize(name);
+        return lai_metadata_get_stat_metadata_by_stat_id_name(name);
+    }
 
     return NULL;
 }

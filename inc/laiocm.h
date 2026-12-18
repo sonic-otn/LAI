@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIOCM LAI - OCM specific API definitions
  *
@@ -150,6 +154,14 @@ typedef enum _lai_ocm_attr_t
      * @flags READ_ONLY
      */
     LAI_OCM_ATTR_INSERTION_LOSS_TO_PANEL_PORT,
+
+    /**
+     * @brief OCM port total power
+     *
+     * @type lai_double_t
+     * @flags READ_ONLY
+     */
+    LAI_OCM_ATTR_TOTAL_POWER,
 
     /**
      * @brief End of attributes
@@ -309,4 +321,8 @@ typedef struct _lai_ocm_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAIOCM_H_ */

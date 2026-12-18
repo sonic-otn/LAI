@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIOCH LAI - Optical channel specific API definitions
  *
@@ -396,4 +400,8 @@ typedef struct _lai_och_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAIOCH_H_ */

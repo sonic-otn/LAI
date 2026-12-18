@@ -21,16 +21,17 @@
 #ifndef __LAIMETADATATYPES_H_
 #define __LAIMETADATATYPES_H_
 
+#include "laiobject.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIMETADATATYPES LAI - Metadata Types Definitions
  *
  * @{
  */
-
-/**
- * @def LAI_INVALID_ATTRIBUTE_ID
- */
-#define LAI_INVALID_ATTRIBUTE_ID ((lai_attr_id_t)-1)
 
 /**
  * @brief Defines object metadata key.
@@ -254,11 +255,68 @@ typedef enum _lai_stat_value_precision_t
     LAI_STAT_VALUE_PRECISION_2,
 
     /**
-     * @brief Value with 18 decimal precision.
+     * @brief Value with 15 decimal precision.
      */
-    LAI_STAT_VALUE_PRECISION_18,
+    LAI_STAT_VALUE_PRECISION_15,
 
 } lai_stat_value_precision_t;
+
+/**
+ * @brief Defines attribute value precision.
+ */
+typedef enum _lai_attr_value_precision_t
+{
+    /**
+     * @brief Value with 0 decimal precision.
+     */
+    LAI_ATTR_VALUE_PRECISION_0,
+
+    /**
+     * @brief Value with 1 decimal precision.
+     */
+    LAI_ATTR_VALUE_PRECISION_1,
+
+    /**
+     * @brief Value with 2 decimal precision.
+     */
+    LAI_ATTR_VALUE_PRECISION_2,
+
+    /**
+     * @brief Value with 3 decimal precision.
+     */
+    LAI_ATTR_VALUE_PRECISION_3,
+
+    /**
+     * @brief Value with 4 decimal precision.
+     */
+    LAI_ATTR_VALUE_PRECISION_4,
+
+    /**
+     * @brief Value with 5 decimal precision.
+     */
+    LAI_ATTR_VALUE_PRECISION_5,
+
+    /**
+     * @brief Value with 6 decimal precision.
+     */
+    LAI_ATTR_VALUE_PRECISION_6,
+
+    /**
+     * @brief Value with 7 decimal precision.
+     */
+    LAI_ATTR_VALUE_PRECISION_7,
+
+    /**
+     * @brief Value with 8 decimal precision.
+     */
+    LAI_ATTR_VALUE_PRECISION_8,
+
+    /**
+     * @brief Value with 15 decimal precision.
+     */
+    LAI_ATTR_VALUE_PRECISION_15 = 15,
+
+} lai_attr_value_precision_t;
 
 /**
  * @brief Attribute flags.
@@ -1012,6 +1070,10 @@ typedef struct _lai_attr_metadata_t
      */
     bool                                        isrecoverable;
 
+    /**
+     * @brief Specifies value precision for this attribute.
+     */
+    lai_attr_value_precision_t                  precision;
 } lai_attr_metadata_t;
 
 /*
@@ -1239,6 +1301,21 @@ typedef struct _lai_object_type_info_t
     const char* const                               objecttypename;
 
     /**
+     * @brief Object Type short name
+     */
+    const char* const                               objecttypeshortname;
+
+    /**
+     * @brief Object Attr prefix
+     */
+    const char* const                               objectattrprefix;
+
+    /**
+     * @brief Object Stat prefix
+     */
+    const char* const                               objectstatprefix;
+
+    /**
      * @brief Start of attributes *_START
      */
     lai_attr_id_t                                   attridstart;
@@ -1350,4 +1427,9 @@ typedef struct _lai_object_type_info_t
 /**
  * @}
  */
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAIMETADATATYPES_H_ */

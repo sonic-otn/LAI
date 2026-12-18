@@ -89,6 +89,13 @@ sub WriteSectionComment
     WriteSource "\n/* $content */\n";
 }
 
+sub WriteRaw
+{
+    my $content = shift;
+
+    $HEADER_CONTENT .= $content . "\n";
+}
+
 sub GetCallerInfo
 {
     return "" if not defined $main::optionShowLogCaller;
@@ -350,7 +357,7 @@ BEGIN
     WriteFile GetHeaderFiles GetMetaHeaderFiles GetMetadataSourceFiles ReadHeaderFile
     GetNonObjectIdStructNames GetStructLists GetStructKeysInOrder
     Trim ExitOnErrors
-    WriteHeader WriteSource WriteTest WriteMetaDataFiles WriteSectionComment
+    WriteHeader WriteSource WriteTest WriteMetaDataFiles WriteSectionComment WriteRaw
     $errors $warnings $NUMBER_REGEX
     $HEADER_CONTENT $SOURCE_CONTENT $TEST_CONTENT
     /;

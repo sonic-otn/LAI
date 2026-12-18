@@ -744,6 +744,7 @@ sub CreateSerializeStructs
         # user defined serialization
 
         next if $struct eq "lai_attribute_t";
+        next if $struct eq "lai_stat_t";
 
         my %structInfoEx = ExtractStructInfoEx($struct, "struct_");
 
@@ -759,8 +760,6 @@ sub CreateSerializeUnions
 
     for my $unionTypeName (sort keys %main::LAI_UNIONS)
     {
-        next if $unionTypeName eq "lai_stat_value_t";
-
         my %unionInfoEx = ExtractStructInfoEx($unionTypeName, "union_");
 
         ProcessMembersForSerialize(\%unionInfoEx);
@@ -1170,6 +1169,7 @@ sub CreateDeserializeStructs
         # user defined deserialization
 
         next if $struct eq "lai_attribute_t";
+        next if $struct eq "lai_stat_t";
 
         my %structInfoEx = ExtractStructInfoEx($struct, "struct_");
 
@@ -1216,8 +1216,6 @@ sub CreateDeserializeUnions
 
     for my $unionTypeName (sort keys %main::LAI_UNIONS)
     {
-        next if $unionTypeName eq "lai_stat_value_t";
-
         my %unionInfoEx = ExtractStructInfoEx($unionTypeName, "union_");
 
         ProcessMembersForDeserialize(\%unionInfoEx);

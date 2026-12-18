@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIETHERNET LAI - Ethernet specific API definitions
  *
@@ -123,6 +127,22 @@ typedef enum _lai_ethernet_attr_t
      * @flags CREATE_AND_SET
      */
     LAI_ETHERNET_ATTR_CLIENT_RX_ALS_DELAY,
+
+    /**
+     * @brief Client tx ALS
+     *
+     * @type lai_ethernet_client_als_t
+     * @flags CREATE_AND_SET
+     */
+    LAI_ETHERNET_ATTR_CLIENT_TX_ALS,
+
+    /**
+     * @brief Client tx ALS delay
+     *
+     * @type lai_uint64_t
+     * @flags CREATE_AND_SET
+     */
+    LAI_ETHERNET_ATTR_CLIENT_TX_ALS_DELAY,
 
     /**
      * @brief Clear RMON
@@ -1135,4 +1155,7 @@ typedef struct _lai_ethernet_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
 #endif /** __LAIETHERNET_H_ */

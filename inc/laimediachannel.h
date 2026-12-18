@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIMEDIACHANNEL LAI - media channel specific API definitions
  *
@@ -61,7 +65,7 @@ typedef enum _lai_mediachannel_attr_t
      * @brief Lower frequency
      *
      * @type lai_uint64_t
-     * @flags CREATE_AND_SET
+     * @flags MANDATORY_ON_CREATE | CREATE_ONLY
      */
     LAI_MEDIACHANNEL_ATTR_LOWER_FREQUENCY,
 
@@ -69,7 +73,7 @@ typedef enum _lai_mediachannel_attr_t
      * @brief Upper frequency
      *
      * @type lai_uint64_t
-     * @flags CREATE_AND_SET
+     * @flags MANDATORY_ON_CREATE | CREATE_ONLY
      */
     LAI_MEDIACHANNEL_ATTR_UPPER_FREQUENCY,
 
@@ -109,7 +113,7 @@ typedef enum _lai_mediachannel_attr_t
      * @brief Source port name
      *
      * @type char
-     * @flags CREATE_AND_SET
+     * @flags MANDATORY_ON_CREATE | CREATE_ONLY
      */
     LAI_MEDIACHANNEL_ATTR_SOURCE_PORT_NAME,
 
@@ -117,7 +121,7 @@ typedef enum _lai_mediachannel_attr_t
      * @brief Destination port name
      *
      * @type char
-     * @flags CREATE_AND_SET
+     * @flags MANDATORY_ON_CREATE | CREATE_ONLY
      */
     LAI_MEDIACHANNEL_ATTR_DEST_PORT_NAME,
 
@@ -186,7 +190,7 @@ typedef enum _lai_mediachannel_stat_t
      * @precision precision2
      * @iscounter false
      */
-    LAI_MEDIACHANNEL_STAT_ACTUAL_ATTENUATION = LAI_ATTENUATOR_STAT_START,
+    LAI_MEDIACHANNEL_STAT_ACTUAL_ATTENUATION = LAI_MEDIACHANNEL_STAT_START,
 
     /**
      * @brief Input power
@@ -329,9 +333,17 @@ typedef struct _lai_mediachannel_api_t
     lai_get_mediachannel_stats_fn             get_mediachannel_stats;
     lai_get_mediachannel_stats_ext_fn         get_mediachannel_stats_ext;
     lai_clear_mediachannel_stats_fn           clear_mediachannel_stats;
+    lai_bulk_object_create_fn                 create_mediachannels;
+    lai_bulk_object_remove_fn                 remove_mediachannels;
+    lai_bulk_object_set_attribute_fn          set_mediachannels_attribute;
+    lai_bulk_object_get_attribute_fn          get_mediachannels_attribute;
 } lai_mediachannel_api_t;
 
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAIMEDIACHANNEL_H_ */

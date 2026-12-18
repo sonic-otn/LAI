@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIOA LAI - OA specific API definitions
  *
@@ -427,21 +431,61 @@ typedef enum _lai_oa_attr_t
     LAI_OA_ATTR_APR_NODE_REFLECTION_THRESHOLD,
 
     /**
+     * @brief Show APR node status
+     *
+     * @type bool
+     * @flags READ_ONLY
+     */
+    LAI_OA_ATTR_APR_NODE_STATUS,
+
+    /**
      * @brief Enable APR line
      *
      * @type bool
      * @flags CREATE_AND_SET
      */
-    LAI_OA_ATTR_APR_LINE_ENABLE,
+    LAI_OA_ATTR_APR_ENABLE,
+
+    /**
+     * @brief Show APR status
+     *
+     * @type bool
+     * @flags READ_ONLY
+     */
+    LAI_OA_ATTR_APR_STATUS,
 
     /**
      * @brief APR line valid lldp
      *
      * @type bool
-     * @flags CREATE_AND_SET
+     * @flags SET_ONLY
      * @isrecoverable false
      */
-    LAI_OA_ATTR_APR_LINE_VALID_LLDP,
+    LAI_OA_ATTR_APR_VALID_LLDP,
+
+    /**
+     * @brief Enable APR line lldp validation
+     *
+     * @type bool
+     * @flags CREATE_AND_SET
+     */
+    LAI_OA_ATTR_APR_LLDP_ENABLE,
+
+    /**
+     * @brief APR restore delay time
+     *
+     * @type lai_int32_t
+     * @flags CREATE_AND_SET
+     */
+    LAI_OA_ATTR_APR_HOLD_DELAY,
+
+    /**
+     * @brief Mon port insert loss
+     *
+     * @type lai_double_t
+     * @flags READ_ONLY
+     */
+    LAI_OA_ATTR_MON_LOSS_TO_PANEL_PORT,
 
     /**
      * @brief End of attributes
@@ -655,6 +699,16 @@ typedef enum _lai_oa_stat_t
     LAI_OA_STAT_MON_OUTPUT_POWER,
 
     /**
+     * @brief Reflection port output power
+     *
+     * @type lai_double_t
+     * @unit dBm
+     * @precision precision2
+     * @iscounter false
+     */
+    LAI_OA_STAT_REFLECTION_POWER,
+
+    /**
      * @brief End of statistics
      */
     LAI_OA_STAT_END,
@@ -780,4 +834,8 @@ typedef struct _lai_oa_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAIOA_H_ */

@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIOTN LAI - OTN specific API definitions
  *
@@ -142,6 +146,42 @@ typedef enum _lai_otn_attr_t
      * @flags CREATE_AND_SET
      */
     LAI_OTN_ATTR_MAINTENANCE,
+
+    /**
+     * @brief FEC signal deterioration raise threshold
+     *
+     * @type lai_double_t
+     * @flags CREATE_AND_SET
+     * @precision precision15
+     */
+    LAI_OTN_ATTR_FDD_RAISE_THRESHOLD,
+
+    /**
+     * @brief FEC signal deterioration clear threshold
+     *
+     * @type lai_double_t
+     * @flags CREATE_AND_SET
+     * @precision precision15
+     */
+    LAI_OTN_ATTR_FDD_CLEAR_THRESHOLD,
+
+    /**
+     * @brief FEC signal fail raise threshold
+     *
+     * @type lai_double_t
+     * @flags CREATE_AND_SET
+     * @precision precision15
+     */
+    LAI_OTN_ATTR_FED_RAISE_THRESHOLD,
+
+    /**
+     * @brief FEC signal fail clear threshold
+     *
+     * @type lai_double_t
+     * @flags CREATE_AND_SET
+     * @precision precision15
+     */
+    LAI_OTN_ATTR_FED_CLEAR_THRESHOLD,
 
     /**
      * @brief End of attributes
@@ -269,7 +309,7 @@ typedef enum _lai_otn_stat_t
      * @brief Bit error rate before forward error correction
      *
      * @type lai_double_t
-     * @precision precision18
+     * @precision precision15
      * @iscounter false
      */
     LAI_OTN_STAT_PRE_FEC_BER,
@@ -288,7 +328,7 @@ typedef enum _lai_otn_stat_t
      * @brief Bit error rate after forward error correction
      *
      * @type lai_double_t
-     * @precision precision18
+     * @precision precision15
      * @iscounter false
      */
     LAI_OTN_STAT_POST_FEC_BER,
@@ -493,4 +533,8 @@ typedef struct _lai_otn_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAIOTN_H_ */

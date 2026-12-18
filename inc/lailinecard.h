@@ -22,6 +22,11 @@
 #define __LAILINECARD_H_
 
 #include <laitypes.h>
+#include <laiocs.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  * @defgroup LAILINECARD LAI - Linecard specific API definitions
@@ -34,9 +39,9 @@
  */
 typedef enum _lai_linecard_power_admin_state_t
 {
-    LAI_LINECARD_POWER_ADMIN_STATE_ENABLED,
-    LAI_LINECARD_POWER_ADMIN_STATE_DISABLED,
-    LAI_LINECARD_POWER_ADMIN_STATE_MAX,
+    LAI_LINECARD_POWER_ADMIN_STATE_POWER_ENABLED,
+    LAI_LINECARD_POWER_ADMIN_STATE_POWER_DISABLED,
+    LAI_LINECARD_POWER_ADMIN_STATE_POWER_MAX,
 } lai_linecard_power_admin_state_t;
 
 /**
@@ -321,6 +326,15 @@ typedef enum _lai_linecard_attr_t
      * @default NULL
      */
     LAI_LINECARD_ATTR_LINECARD_OTDR_RESULT_NOTIFY,
+
+    /**
+     * @brief OCS port state change notification
+     *
+     * @type lai_pointer_t lai_linecard_ocs_port_state_change_notification_fn
+     * @flags CREATE_ONLY
+     * @default NULL
+     */
+    LAI_LINECARD_ATTR_LINECARD_OCS_PORT_STATE_CHANGE_NOTIFY,
 
     /**
      * @brief Collect linecard alarm.
@@ -779,4 +793,8 @@ typedef struct _lai_linecard_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAILINECARD_H_ */

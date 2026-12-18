@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIAPSPORT LAI - APSPORT specific API definitions
  *
@@ -69,7 +73,7 @@ typedef enum _lai_apsport_attr_t
      * @brief Power LOS threshold
      *
      * @type lai_double_t
-     * @flags READ_ONLY
+     * @flags CREATE_AND_SET
      */
     LAI_APSPORT_ATTR_POWER_LOS_THRESHOLD,
 
@@ -268,4 +272,7 @@ typedef struct _lai_apsport_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
 #endif /** __LAIAPSPORT_H_ */

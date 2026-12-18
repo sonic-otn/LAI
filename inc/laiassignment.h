@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIASSIGNMENT LAI - Assignment specific API definitions
  *
@@ -286,4 +290,7 @@ typedef struct _lai_assignment_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
 #endif /** __LAIASSIGNMENT_H_ */

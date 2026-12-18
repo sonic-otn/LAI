@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIATTENUATOR LAI - Attenuator specific API definitions
  *
@@ -290,4 +294,7 @@ typedef struct _lai_attenuator_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
 #endif /** __LAIATTENUATOR_H_ */

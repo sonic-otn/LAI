@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIWSS LAI - WSS specific API definitions
  *
@@ -111,12 +115,68 @@ typedef enum _lai_wss_attr_t
     LAI_WSS_ATTR_REMOVABLE,
 
     /**
-     * @brief Software version
+     * @brief Firmware version
      *
      * @type char
      * @flags READ_ONLY
      */
-    LAI_WSS_ATTR_SOFTWARE_VERSION,
+    LAI_WSS_ATTR_FIRMWARE_VERSION,
+
+    /**
+     * @brief Port number
+     *
+     * @type lai_uint16_t
+     * @flags READ_ONLY
+     */
+    LAI_WSS_ATTR_PORT_NUM,
+
+    /**
+     * @brief Mon port TX insert loss
+     *
+     * @type lai_double_t
+     * @flags READ_ONLY
+     */
+    LAI_WSS_ATTR_MON_LOSS_TX,
+
+    /**
+     * @brief Mon port RX insert loss
+     *
+     * @type lai_double_t
+     * @flags READ_ONLY
+     */
+    LAI_WSS_ATTR_MON_LOSS_RX,
+
+    /**
+     * @brief Mon port RX connect
+     *
+     * @type char
+     * @flags CREATE_AND_SET
+     */
+    LAI_WSS_ATTR_COM_RX_OCM,
+
+    /**
+     * @brief Mon port TX connect
+     *
+     * @type char
+     * @flags CREATE_AND_SET
+     */
+    LAI_WSS_ATTR_COM_TX_OCM,
+
+    /**
+     * @brief Fiber loss between Mon TX and OCM
+     *
+     * @type lai_double_t
+     * @flags READ_ONLY
+     */
+    LAI_WSS_ATTR_OCM_FIBER_LOSS_TX,
+
+    /**
+     * @brief Fiber loss between Mon RX and OCM
+     *
+     * @type lai_double_t
+     * @flags READ_ONLY
+     */
+    LAI_WSS_ATTR_OCM_FIBER_LOSS_RX,
 
     /**
      * @brief End of attributes
@@ -144,11 +204,13 @@ typedef enum _lai_wss_stat_t
     LAI_WSS_STAT_START,
 
     /**
-     * @brief A placeholder
+     * @brief Temperature
      *
-     * @type lai_uint64_t
+     * @type lai_double_t
+     * @precision precision1
+     * @iscounter false
      */
-    LAI_WSS_STAT_NOT_USE = LAI_WSS_STAT_START,
+    LAI_WSS_STAT_TEMPERATURE = LAI_WSS_STAT_START,
 
     /**
      * @brief End of statistics
@@ -276,4 +338,8 @@ typedef struct _lai_wss_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAIWSS_H_ */

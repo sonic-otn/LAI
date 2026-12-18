@@ -431,7 +431,7 @@ sub ProcessDescription
 
     return if scalar@order == 0;
 
-    my $rightOrder = 'type:flags(:isrecoverable)?(:objects)?(:allownull)?(:default)?(:range)?(:condition|:validonly)?(:isresourcetype)?(:deprecated)?';
+    my $rightOrder = 'type:flags(:isrecoverable)?(:objects)?(:allownull)?(:default)?(:range)?(:condition|:validonly)?(:isresourcetype)?(:deprecated)?(:precision)?';
 
     my $order = join(":",@order);
 
@@ -1242,7 +1242,7 @@ sub ProcessStatPrecision
     }
     return "LAI_STAT_VALUE_PRECISION_1" if $precision eq "precision1";
     return "LAI_STAT_VALUE_PRECISION_2" if $precision eq "precision2";
-    return "LAI_STAT_VALUE_PRECISION_18" if $precision eq "precision18";
+    return "LAI_STAT_VALUE_PRECISION_15" if $precision eq "precision15";
 
     return "LAI_STAT_VALUE_PRECISION_0";
 }
@@ -1853,6 +1853,27 @@ sub ProcessAttrKebabName
     return "\"$kebabname\"";
 }
 
+sub ProcessAttrPrecision
+{
+    my ($attr, $precision) = @_;
+    if (not defined $precision)
+    {
+        return "LAI_ATTR_VALUE_PRECISION_2";
+    }
+    return "LAI_ATTR_VALUE_PRECISION_0" if $precision eq "precision0";
+    return "LAI_ATTR_VALUE_PRECISION_1" if $precision eq "precision1";
+    return "LAI_ATTR_VALUE_PRECISION_2" if $precision eq "precision2";
+    return "LAI_ATTR_VALUE_PRECISION_3" if $precision eq "precision3";
+    return "LAI_ATTR_VALUE_PRECISION_4" if $precision eq "precision4";
+    return "LAI_ATTR_VALUE_PRECISION_5" if $precision eq "precision5";
+    return "LAI_ATTR_VALUE_PRECISION_6" if $precision eq "precision6";
+    return "LAI_ATTR_VALUE_PRECISION_7" if $precision eq "precision7";
+    return "LAI_ATTR_VALUE_PRECISION_8" if $precision eq "precision8";
+    return "LAI_ATTR_VALUE_PRECISION_15" if $precision eq "precision15";
+
+    return "LAI_ATTR_VALUE_PRECISION_2";
+}
+
 sub ProcessIsCallback
 {
     my ($attr, $type) = @_;
@@ -2134,6 +2155,7 @@ sub ProcessSingleObjectType
         my $iskey               = ($flags =~ /KEY/)             ? "true" : "false";
 
         my $kebabname           = ProcessAttrKebabName($attr, $meta{type});
+        my $precision           = ProcessAttrPrecision($attr, $meta{precision});
 
         WriteSource "const lai_attr_metadata_t lai_metadata_attr_$attr = {";
 
@@ -2183,6 +2205,7 @@ sub ProcessSingleObjectType
         WriteSource ".isresourcetype                = $isresourcetype,";
         WriteSource ".isdeprecated                  = $isdeprecated,";
         WriteSource ".attridkebabname               = $kebabname,";
+        WriteSource ".precision                     = $precision,";
 
         WriteSource "};";
 
@@ -2216,6 +2239,7 @@ sub CheckEnumNaming
 
         return if $attr eq "LAI_TRANSCEIVER_ATTR_ETHERNET_PMD_PRECONF";
         return if $attr eq "LAI_ETHERNET_ATTR_CLIENT_RX_ALS";
+        return if $attr eq "LAI_ETHERNET_ATTR_CLIENT_TX_ALS";
 
         LogError "attr = $attr, type = $type";
         LogError "enum starts by object type $attrObjectType but not ending on $enumTypeNameSuffix in $enumTypeName";
@@ -3172,6 +3196,9 @@ sub CreateObjectInfo
         my $start = "LAI_" . uc($1) . "_ATTR_START";
         my $end   = "LAI_" . uc($1) . "_ATTR_END";
 
+        my $attrprefix = "LAI_" . uc($1) . "_ATTR";
+        my $statprefix = "LAI_" . uc($1) . "_STAT";
+
         my $enum  = "&lai_metadata_enum_${type}";
 
         my $struct = $NON_OBJECT_ID_STRUCTS{$ot};
@@ -3207,6 +3234,9 @@ sub CreateObjectInfo
 
         WriteSource ".objecttype           = $ot,";
         WriteSource ".objecttypename       = \"$ot\",";
+        WriteSource ".objecttypeshortname  = \"$1\",";
+        WriteSource ".objectattrprefix     = \"$attrprefix\",";
+        WriteSource ".objectstatprefix     = \"$statprefix\",";
         WriteSource ".attridstart          = $start,";
         WriteSource ".attridend            = $end,";
         WriteSource ".enummetadata         = $enum,";
@@ -4040,10 +4070,18 @@ sub WriteHeaderHeader
     WriteHeader "#include \"laimetadatautils.h\"";
     WriteHeader "#include \"laimetadatalogger.h\"";
     WriteHeader "#include \"laiserialize.h\"";
+
+    WriteRaw "#ifdef __cplusplus";
+    WriteRaw "extern \"C\" {";
+    WriteRaw "#endif";
 }
 
 sub WriteHeaderFotter
 {
+    WriteRaw "#ifdef __cplusplus";
+    WriteRaw "}";
+    WriteRaw "#endif";
+
     WriteHeader "#endif /* __LAI_METADATA_H__ */";
 }
 

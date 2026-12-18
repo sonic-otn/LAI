@@ -17,7 +17,8 @@
  *
  * @brief   This file implements basic serialization functions for LAI attributes
  */
-
+#define _GNU_SOURCE
+#include <math.h>
 #include <arpa/inet.h>
 #include <byteswap.h>
 #include <ctype.h>
@@ -478,7 +479,11 @@ int lai_serialize_double(
         _Out_ char *buffer,
         _In_ lai_double_t d64)
 {
-    return sprintf(buffer, "%.2lf", d64);
+    /*
+     * truncate to max precision 15
+     */
+    double truncated = trunc(d64 * 1e15) / 1e15;
+    return sprintf(buffer, "%.15lf", truncated);
 }
 
 int lai_deserialize_double(
@@ -569,12 +574,19 @@ int lai_deserialize_enum(
     for (; idx < meta->valuescount; ++idx)
     {
         size_t len = strlen(meta->valuesnames[idx]);
+        size_t short_len = strlen(meta->valuesshortnames[idx]);
 
-        if (strncmp(meta->valuesnames[idx], buffer, len) == 0 &&
-            lai_serialize_is_char_allowed(buffer[len]))
+        if ((strncmp(meta->valuesnames[idx], buffer, len) == 0 &&
+            lai_serialize_is_char_allowed(buffer[len])) ||
+            (strncmp(meta->valuesshortnames[idx], buffer, short_len) == 0 &&
+             lai_serialize_is_char_allowed(buffer[short_len])))
         {
             *value = meta->values[idx];
-            return (int)len;
+            if (strncmp(meta->valuesnames[idx], buffer, len) == 0) {
+                return (int)len;
+            } else {
+                return (int)short_len;
+            }
         }
     }
 
@@ -655,3 +667,73 @@ int lai_deserialize_attribute(
     return LAI_SERIALIZE_ERROR;
 }
 
+int lai_serialize_stat_id(
+        _Out_ char *buf,
+        _In_ const lai_stat_metadata_t *meta,
+        _In_ lai_stat_id_t stat_id)
+{
+    strcpy(buf, meta->statidname);
+
+    return (int)strlen(buf);
+}
+
+int lai_deserialize_stat_id(
+        _In_ const char *buffer,
+        _Out_ lai_stat_id_t *stat_id)
+{
+    LAI_META_LOG_WARN("not implemented");
+    return LAI_SERIALIZE_ERROR;
+}
+
+int lai_serialize_stat(
+        _Out_ char *buf,
+        _In_ const lai_stat_metadata_t *meta,
+        _In_ const lai_stat_t *stat)
+{
+    char *begin_buf = buf;
+    int ret;
+
+    /* can be auto generated */
+
+    buf += sprintf(buf, "{");
+
+    buf += sprintf(buf, "\"id\":");
+
+    buf += sprintf(buf, "\"");
+
+    ret = lai_serialize_stat_id(buf, meta, stat->id);
+
+    if (ret < 0)
+    {
+        LAI_META_LOG_WARN("failed to serialize stat id");
+        return LAI_SERIALIZE_ERROR;
+    }
+
+    buf += ret;
+
+    buf += sprintf(buf, "\",");
+
+    buf += sprintf(buf, "\"value\":");
+
+    ret = lai_serialize_stat_value(buf, meta, &stat->value);
+
+    if (ret < 0)
+    {
+        LAI_META_LOG_WARN("failed to serialize stat value");
+        return LAI_SERIALIZE_ERROR;
+    }
+
+    buf += ret;
+
+    buf += sprintf(buf, "}");
+
+    return (int)(buf - begin_buf);
+}
+
+int lai_deserialize_stat(
+        _In_ const char *buffer,
+        _Out_ lai_stat_t *attribute)
+{
+    LAI_META_LOG_WARN("not implemented");
+    return LAI_SERIALIZE_ERROR;
+}

@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIOTDR LAI - OTDR specific API definitions
  *
@@ -51,6 +55,7 @@ typedef enum _lai_otdr_attr_t
      *
      * @type lai_double_t
      * @flags CREATE_AND_SET
+     * @precision precision3
      */
     LAI_OTDR_ATTR_REFRACTIVE_INDEX,
 
@@ -280,6 +285,22 @@ typedef enum _lai_otdr_attr_t
     LAI_OTDR_ATTR_FIRMWARE_VERSION,
 
     /**
+     * @brief Fiber distance threshold
+     *
+     * @type lai_uint32_t
+     * @flags CREATE_AND_SET
+     */
+    LAI_OTDR_ATTR_FIBER_DISTANCE_THRESHOLD,
+
+    /**
+     * @brief Fiber loss threshold
+     *
+     * @type lai_uint32_t
+     * @flags CREATE_AND_SET
+     */
+    LAI_OTDR_ATTR_FIBER_LOSS_THRESHOLD,
+
+    /**
      * @brief End of attributes
      */
     LAI_OTDR_ATTR_END,
@@ -437,4 +458,8 @@ typedef struct _lai_otdr_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAIOTDR_H_ */

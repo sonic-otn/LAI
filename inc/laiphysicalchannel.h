@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIPHYSICALCHANNEL LAI - Physical channel specific API definitions
  *
@@ -258,4 +262,8 @@ typedef struct _lai_physicalchannel_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAIPHYSICALCHANNEL_H_ */

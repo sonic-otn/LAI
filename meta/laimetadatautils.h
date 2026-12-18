@@ -23,6 +23,10 @@
 
 #include "laimetadatatypes.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIMETADATAUTILS LAI - Metadata Utilities Definitions
  *
@@ -88,6 +92,27 @@ extern const lai_attr_metadata_t* lai_metadata_get_attr_metadata_by_attr_id_name
         _In_ const char *attr_id_name);
 
 /**
+ * @brief Normalize id name
+ *
+ * @param[in] str Id name
+ *
+ * @return Nothing
+ */
+extern void lai_metadata_id_name_normalize(char *str);
+
+/**
+ * @brief Gets attribute metadata based on object type and attribute id name
+ *
+ * @param[in] object_type Object type
+ * @param[in] id_name Attribute id name
+ *
+ * @return Pointer to object metadata or NULL in case of failure
+ */
+extern const lai_attr_metadata_t* lai_metadata_get_attr_metadata_by_object_and_name(
+        _In_ lai_object_type_t object_type,
+        _In_ const char *id_name);
+
+/**
  * @brief Gets statistics metadata based on statistics id name
  *
  * @param[in] stat_id_name Statistics id name
@@ -96,6 +121,18 @@ extern const lai_attr_metadata_t* lai_metadata_get_attr_metadata_by_attr_id_name
  */
 extern const lai_stat_metadata_t* lai_metadata_get_stat_metadata_by_stat_id_name(
         _In_ const char *stat_id_name);
+
+/**
+ * @brief Gets statistics metadata based on object type and statistics id name
+ *
+ * @param[in] object_type Object type
+ * @param[in] id_name Statistics id name
+ *
+ * @return Pointer to object metadata or NULL in case of failure
+ */
+extern const lai_stat_metadata_t* lai_metadata_get_stat_metadata_by_object_and_name(
+        _In_ lai_object_type_t object_type,
+        _In_ const char *id_name);
 
 /**
  * @brief Gets string representation of enum value
@@ -276,4 +313,9 @@ extern lai_status_t lai_metadata_deepequal_attr_value(
 /**
  * @}
  */
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAIMETADATAUTILS_H_ */

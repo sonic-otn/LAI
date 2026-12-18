@@ -21,6 +21,10 @@
 #ifndef __LAISERIALIZE_H_
 #define __LAISERIALIZE_H_
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAISERIALIZE LAI - Serialize Definitions
  *
@@ -504,4 +508,9 @@ int lai_deserialize_attribute(
 /**
  * @}
  */
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAISERIALIZE_H_ */

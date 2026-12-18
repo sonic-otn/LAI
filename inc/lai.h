@@ -44,6 +44,11 @@
 #include "laimediachannel.h"
 #include "laiocm.h"
 #include "laiotdr.h"
+#include "laiocs.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  * @defgroup LAI LAI - Entry point specific API definitions.
@@ -81,7 +86,8 @@ typedef enum _lai_api_t
     LAI_API_MEDIACHANNEL     =  18, /**< lai_mediachannel_api_t */
     LAI_API_OCM              =  19, /**< lai_ocm_api_t */
     LAI_API_OTDR             =  20, /**< lai_otdr_api_t */
-    LAI_API_MAX              =  21, /**< total number of APIs */
+    LAI_API_OCS              =  21, /**< lai_ocs_api_t */
+    LAI_API_MAX              =  22, /**< total number of APIs */
 } lai_api_t;
 
 /**
@@ -247,4 +253,8 @@ lai_status_t lai_object_type_get_availability(
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAI_H_ */

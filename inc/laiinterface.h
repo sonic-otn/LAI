@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIINTERFACE LAI - Interface specific API definitions
  *
@@ -583,4 +587,8 @@ typedef struct _lai_interface_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAIINTERFACE_H_ */

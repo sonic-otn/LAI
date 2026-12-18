@@ -153,4 +153,5 @@ EDFA - Erbium Doped Fiber Amplifer
 VOA - Variable Optical Attenuator
 WSS - Wavelength Selective Switch
 OCM - Optical Channel Monitor
+OCS - Optical Circuit Switch
 OTDR - Optical Time Domain Reflectometer

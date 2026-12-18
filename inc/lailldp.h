@@ -22,6 +22,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAILLDP LAI - LLDP specific API definitions
  *
@@ -332,4 +336,8 @@ typedef struct _lai_lldp_api_t
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAILLDP_H_ */

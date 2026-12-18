@@ -20,6 +20,10 @@
 #if !defined (__LAISTATUS_H_)
 #define __LAISTATUS_H_
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAISTATUS LAI - Status codes definitions
  *
@@ -186,6 +190,11 @@
 #define LAI_STATUS_LINECARD_TYPE_MISMATCH           LAI_STATUS_CODE(0x0000001BL)
 
 /**
+ * @brief Operation timeout
+ */
+#define LAI_STATUS_TIMEOUT                          LAI_STATUS_CODE(0x0000001CL)
+
+/**
  * @brief Attribute is invalid
  *
  * Range from 0x00010000L to 0x0001FFFFL.
@@ -286,7 +295,7 @@
 /**
  * @brief Is unknown attribute helper
  */
-#define LAI_STATUS_IS_UNKNOWN_ATTRIBUTE(x)      (((x) & (~0xFFFF)) == LAI_STATUS_INVALID_ATTRIBUTE_0)
+#define LAI_STATUS_IS_UNKNOWN_ATTRIBUTE(x)      (((x) & (~0xFFFF)) == LAI_STATUS_UNKNOWN_ATTRIBUTE_0)
 
 /**
  * @brief Is attribute not supported helper
@@ -296,4 +305,8 @@
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAISTATUS_H_ */

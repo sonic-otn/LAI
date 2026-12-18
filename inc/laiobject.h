@@ -23,6 +23,10 @@
 
 #include <laitypes.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @defgroup LAIOBJECT LAI - Object API definitions.
  *
@@ -113,4 +117,8 @@ lai_status_t lai_query_attribute_enum_values_capability(
 /**
  * @}
  */
+#ifdef __cplusplus
+}
+#endif
+
 #endif /** __LAIOBJECT_H_ */
